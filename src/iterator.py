@@ -11,7 +11,7 @@ def iterate_map(
         **params, 
 ) -> np.ndarray:
 
-'''
+    ''' 
 Iterate a discrete map: x_{k + 1} = f(x_k) from starting point x0
 
 map_func: callable
@@ -30,20 +30,20 @@ np.ndarray
     array of recorded states of shape (n_steps + 1, dim) where row 0 is the state immediately after the transient steps
 '''
 
-if n_steps < 0 or transient <0:
-    raise ValueError('n_steps and transient must be non negative')
+    if n_steps < 0 or transient <0:
+        raise ValueError('n_steps and transient must be non negative')
 
-state = np.atleast_1d(np.asarray(x0, dtype=float))
-dim = state.shape[0]
+    state = np.atleast_1d(np.asarray(x0, dtype=float))
+    dim = state.shape[0]
 
-for _ in range(transient):
-    state = np.atleast_1d(np.asarray(map_func(state, **params), dtype=float))
+    for _ in range(transient):
+        state = np.atleast_1d(np.asarray(map_func(state, **params), dtype=float))
 
-trajectory = np.empty((n_steps + 1, dim), dtype=float)
-trajectory[0] = state
+    trajectory = np.empty((n_steps + 1, dim), dtype=float)
+    trajectory[0] = state
 
-for k in range(n_steps):
-    state = np.atleast_1d(np.asarray(map_func(state, **params), dtype=float))
-    trajectory[k + 1] = state
+    for k in range(n_steps):
+        state = np.atleast_1d(np.asarray(map_func(state, **params), dtype=float))
+        trajectory[k + 1] = state
 
-return trajectory
+    return trajectory

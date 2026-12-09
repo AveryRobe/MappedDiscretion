@@ -1,6 +1,6 @@
 import numpy as np
 
-def logistic_map(state: np.ndarray, r: float) -> np.ndarray
+def logistic_map(state: np.ndarray, r: float) -> np.ndarray:
     x = state[0]
     x_next = r * x * (1 -x)
     return np.array([x_next], dtype=float)
@@ -14,7 +14,7 @@ returns:
 np.ndarray 
     next state array [x_{k+1}] of shape (1, )
 '''
-def text_map(state: np.ndarray, mu: float) -> np.ndarray:
+def tent_map(state: np.ndarray, mu: float) -> np.ndarray:
     x = state[0]
     x_next = mu * min(x, 1 - x)
     return np.array([x_next], dtype=float)
