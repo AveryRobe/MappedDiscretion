@@ -57,8 +57,8 @@ def main() -> None:
         save_path='figures/tent_delay.png'
     )
     henon_cases = [
-        ('a = 0.8, b = 0.3 (fixed point)', 0.8, 0.3),
-        ('a = 1.15, b = 0.3 (periodic orbit)', 1.15, 0.3),
+        ('a = 0.8, b = 0.3 (period-2 orbit)', 0.8, 0.3),
+        ('a = 1.15, b = 0.3 (multi-band chaos)', 1.15, 0.3),
         ('a = 1.4, b = 0.3 (strange attractor)', 1.4, 0.3),
     ]
     henon_ts = {
